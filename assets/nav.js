@@ -12,90 +12,6 @@
   /* ---------------- 导航数据 ---------------- */
   const CATEGORIES = [
     {
-      id: 'free',
-      name: '公益 · 开源大模型',
-      desc: '免费额度、开源自托管与社区公益模型入口。',
-      items: [
-        {
-          name: '硅基流动 SiliconFlow',
-          desc: '开源模型 API 聚合平台，提供多款免费与低价模型，兼容 OpenAI 接口。',
-          url: 'https://siliconflow.cn/',
-          tag: 'API',
-          meta: ['siliconflow.cn', '免费额度']
-        },
-        {
-          name: 'OpenRouter',
-          desc: '一个入口调用多家模型，带免费模型路由，适合快速对比与试用。',
-          url: 'https://openrouter.ai/',
-          tag: 'API',
-          meta: ['openrouter.ai', '免费模型']
-        },
-        {
-          name: '魔搭 ModelScope',
-          desc: '开源模型社区，支持在线体验、Notebook 与免费推理额度。',
-          url: 'https://modelscope.cn/',
-          tag: '社区',
-          meta: ['modelscope.cn', '在线推理']
-        },
-        {
-          name: 'Hugging Face',
-          desc: '全球最大的开源模型与数据集社区，模型权重、Demo 与推理端点都在这里。',
-          url: 'https://huggingface.co/',
-          tag: '社区',
-          meta: ['huggingface.co', '开源权重']
-        },
-        {
-          name: 'Ollama',
-          desc: '一条命令在本地跑开源大模型，适合离线与隐私场景。',
-          url: 'https://ollama.com/',
-          tag: '本地',
-          meta: ['ollama.com', '自托管']
-        },
-        {
-          name: 'linux.do',
-          desc: '中文技术社区，常有公益模型、API 与邀请码分享，我的脚本也在这里。',
-          url: 'https://linux.do/',
-          tag: '社区',
-          meta: ['linux.do', '公益分享']
-        }
-      ]
-    },
-    {
-      id: 'ai',
-      name: 'AI 工具',
-      desc: '日常使用的通用大模型对话入口。',
-      items: [
-        {
-          name: 'DeepSeek',
-          desc: '深度求索的通用大模型对话入口，代码与推理表现稳定。',
-          url: 'https://chat.deepseek.com/',
-          tag: '官方',
-          meta: ['deepseek.com', '对话']
-        },
-        {
-          name: 'Claude',
-          desc: 'Anthropic 的 Claude，长文本阅读、写作与代码理解都很顺手。',
-          url: 'https://claude.ai/',
-          tag: '官方',
-          meta: ['anthropic.com', '对话']
-        },
-        {
-          name: 'ChatGPT',
-          desc: 'OpenAI 的 ChatGPT，通用问答、绘图与多模态能力齐全。',
-          url: 'https://chatgpt.com/',
-          tag: '官方',
-          meta: ['openai.com', '对话']
-        },
-        {
-          name: 'Gemini',
-          desc: 'Google Gemini，与搜索和 Workspace 打通的多模态助手。',
-          url: 'https://gemini.google.com/',
-          tag: '官方',
-          meta: ['google.com', '对话']
-        }
-      ]
-    },
-    {
       id: 'projects',
       name: '我的项目',
       desc: 'GitHub 上的公开与私有仓库，按最近更新排序。',
@@ -158,7 +74,7 @@
         },
         {
           name: 'cglyvip.github.io',
-          desc: '本站源码：我的数字工作台，公益开源大模型与个人项目导航。',
+          desc: '本站源码：我的数字工作台，个人项目导航。',
           url: 'https://github.com/cglyvip/cglyvip.github.io',
           kind: 'public',
           tag: '公开',
