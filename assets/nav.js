@@ -1,5 +1,5 @@
 /* =========================================================================
- * cglyvip · 工具导航 —— 数据与渲染
+ * cglyvip · 我的数字工作台 —— 数据与渲染
  *
  * 要加一个条目：往下面 CATEGORIES 里对应的 items 数组塞一个对象就行。
  * 字段：name / desc / url / tags / meta / note / links / kind
@@ -9,142 +9,200 @@
 (function () {
   'use strict';
 
-  /* ---------------- 常量：改成你的仓库信息即可 ---------------- */
-  const USER = 'cglyvip';
-  const REPO = 'cglyvip.github.io';
-  const BRANCH = 'main';
-  const SCRIPT_PATH = 'scripts/linuxdo-l3-auto-browse.user.js';
-
-  const REPO_URL = 'https://github.com/' + USER + '/' + REPO;
-  const SCRIPT_SRC = REPO_URL + '/blob/' + BRANCH + '/' + SCRIPT_PATH;
-  // 直接安装：Tampermonkey 会拦截 *.user.js 并弹出安装页
-  const SCRIPT_RAW = 'https://raw.githubusercontent.com/' + USER + '/' + REPO + '/' + BRANCH + '/' + SCRIPT_PATH;
-  // 大陆直连更稳的镜像（jsDelivr 反代 GitHub）
-  const SCRIPT_MIRROR = 'https://cdn.jsdelivr.net/gh/' + USER + '/' + REPO + '@' + BRANCH + '/' + SCRIPT_PATH;
-
-  /* ---------------- 私有仓库：默认不展示 ----------------
-   * 本站是公开页面，列私有仓库名会暴露它们的存在。
-   * 想在自己的导航页看到，就把 SHOW_PRIVATE 改成 true。
-   */
-  const SHOW_PRIVATE = false;
-
-  const PRIVATE_PROJECTS = [
-    { name: 'CGPlay', desc: '', lang: 'JavaScript', pushed: '2026-10-18' },
-    { name: 'xingmu-ai', desc: '星幕 AI 影视搜索与发现应用', lang: 'JavaScript', pushed: '2026-10-01' },
-    { name: 'ShortVideoFactory', desc: 'AI 短视频混剪工厂', lang: 'Python', pushed: '2026-09-25' },
-    { name: 'boplayer', desc: '', lang: 'JavaScript', pushed: '2026-09-23' }
-  ].map(function (p) {
-    return {
-      name: p.name,
-      desc: p.desc,
-      url: 'https://github.com/' + USER + '/' + p.name,
-      kind: 'private',
-      tag: '私有',
-      meta: [p.lang, p.pushed].filter(Boolean).join(' · ')
-    };
-  });
-
   /* ---------------- 导航数据 ---------------- */
   const CATEGORIES = [
     {
-      id: 'scripts',
-      name: '浏览器脚本',
+      id: 'free',
+      name: '公益 · 开源大模型',
+      desc: '免费额度、开源自托管与社区公益模型入口。',
       items: [
         {
-          name: 'Linux.do L3 自动浏览助手',
-          desc: '自动浏览 linux.do 话题、标记已读、点赞、辅助回复，实时显示 Discourse 信任等级 TL3 的各项差距，缺什么补什么；内置「专攻阅读帖子」与「维持 L3」模式。',
-          kind: 'script',
-          tag: '用户脚本',
-          meta: ['v1.3.3', 'JavaScript', 'Tampermonkey'],
-          note: '装好后打开 linux.do，右下角会出现一个小圆标，点开即是面板。',
-          links: [
-            { label: '安装脚本', href: SCRIPT_RAW, primary: true, icon: 'download' },
-            { label: '镜像加速', href: SCRIPT_MIRROR, icon: 'link' },
-            { label: '查看源码', href: SCRIPT_SRC, icon: 'code' }
-          ]
+          name: '硅基流动 SiliconFlow',
+          desc: '开源模型 API 聚合平台，提供多款免费与低价模型，兼容 OpenAI 接口。',
+          url: 'https://siliconflow.cn/',
+          tag: 'API',
+          meta: ['siliconflow.cn', '免费额度']
+        },
+        {
+          name: 'OpenRouter',
+          desc: '一个入口调用多家模型，带免费模型路由，适合快速对比与试用。',
+          url: 'https://openrouter.ai/',
+          tag: 'API',
+          meta: ['openrouter.ai', '免费模型']
+        },
+        {
+          name: '魔搭 ModelScope',
+          desc: '开源模型社区，支持在线体验、Notebook 与免费推理额度。',
+          url: 'https://modelscope.cn/',
+          tag: '社区',
+          meta: ['modelscope.cn', '在线推理']
+        },
+        {
+          name: 'Hugging Face',
+          desc: '全球最大的开源模型与数据集社区，模型权重、Demo 与推理端点都在这里。',
+          url: 'https://huggingface.co/',
+          tag: '社区',
+          meta: ['huggingface.co', '开源权重']
+        },
+        {
+          name: 'Ollama',
+          desc: '一条命令在本地跑开源大模型，适合离线与隐私场景。',
+          url: 'https://ollama.com/',
+          tag: '本地',
+          meta: ['ollama.com', '自托管']
+        },
+        {
+          name: 'linux.do',
+          desc: '中文技术社区，常有公益模型、API 与邀请码分享，我的脚本也在这里。',
+          url: 'https://linux.do/',
+          tag: '社区',
+          meta: ['linux.do', '公益分享']
         }
       ]
     },
     {
       id: 'ai',
       name: 'AI 工具',
+      desc: '日常使用的通用大模型对话入口。',
       items: [
         {
           name: 'DeepSeek',
           desc: '深度求索的通用大模型对话入口，代码与推理表现稳定。',
           url: 'https://chat.deepseek.com/',
-          tag: 'AI',
+          tag: '官方',
           meta: ['deepseek.com', '对话']
         },
         {
           name: 'Claude',
           desc: 'Anthropic 的 Claude，长文本阅读、写作与代码理解都很顺手。',
           url: 'https://claude.ai/',
-          tag: 'AI',
+          tag: '官方',
           meta: ['anthropic.com', '对话']
         },
         {
           name: 'ChatGPT',
           desc: 'OpenAI 的 ChatGPT，通用问答、绘图与多模态能力齐全。',
           url: 'https://chatgpt.com/',
-          tag: 'AI',
+          tag: '官方',
           meta: ['openai.com', '对话']
         },
         {
           name: 'Gemini',
           desc: 'Google Gemini，与搜索和 Workspace 打通的多模态助手。',
           url: 'https://gemini.google.com/',
-          tag: 'AI',
+          tag: '官方',
           meta: ['google.com', '对话']
         }
       ]
     },
     {
       id: 'projects',
-      name: '开源项目',
+      name: '我的项目',
+      desc: 'GitHub 上的公开与私有仓库，按最近更新排序。',
       items: [
+        {
+          name: 'CGPlay',
+          desc: '私人项目，暂未公开介绍。',
+          url: 'https://github.com/cglyvip/CGPlay',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-11-29']
+        },
+        {
+          name: 'deepseek-harness-auto-handoff',
+          desc: 'DeepSeek Harness 多项目自动交接插件（私有）。',
+          url: 'https://github.com/cglyvip/deepseek-harness-auto-handoff',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-11-29']
+        },
+        {
+          name: 'ShortVideoFactory',
+          desc: 'AI 短视频混剪工厂。',
+          url: 'https://github.com/cglyvip/ShortVideoFactory',
+          kind: 'private',
+          tag: '私有',
+          meta: ['Python', '2026-11-29']
+        },
+        {
+          name: 'dsh-harmony',
+          desc: 'DeepSeek Harness 鸿蒙手机端：ArkTS / ArkUI，28 套皮肤，流式对话，会话全量管理。',
+          url: 'https://github.com/cglyvip/dsh-harmony',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-11-28']
+        },
+        {
+          name: 'dsh-workspace',
+          desc: 'DeepSeek Harness 跨端工作区：设计文档、商业规划、上架材料、工具脚本。',
+          url: 'https://github.com/cglyvip/dsh-workspace',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-11-28']
+        },
+        {
+          name: 'dsh-phone',
+          desc: 'DeepSeek Harness 手机端桥接插件：REST + WebSocket，六种公网通道，令牌鉴权 + 一次性配对码。',
+          url: 'https://github.com/cglyvip/dsh-phone',
+          kind: 'public',
+          tag: '公开',
+          meta: ['JavaScript', '2026-11-21']
+        },
+        {
+          name: 'dsh-android',
+          desc: 'DeepSeek Harness 安卓手机端（尚未开始）：Kotlin + Jetpack Compose + OkHttp WebSocket。',
+          url: 'https://github.com/cglyvip/dsh-android',
+          kind: 'private',
+          tag: '私有',
+          meta: ['TypeScript', '2026-11-20']
+        },
+        {
+          name: 'cglyvip.github.io',
+          desc: '本站源码：我的数字工作台，公益开源大模型与个人项目导航。',
+          url: 'https://github.com/cglyvip/cglyvip.github.io',
+          kind: 'public',
+          tag: '公开',
+          meta: ['JavaScript', '2026-11-16']
+        },
         {
           name: 'dsh-auto-continue',
           desc: 'DeepSeek Harness 插件：模型请求失败自动注入「继续」并切换兜底模型，免手动干预。',
-          url: 'https://github.com/' + USER + '/dsh-auto-continue',
-          meta: ['JavaScript', '2026-10-02'],
-          tags: ['dsh', '插件']
+          url: 'https://github.com/cglyvip/dsh-auto-continue',
+          kind: 'public',
+          tag: '公开',
+          meta: ['JavaScript', '2026-11-10']
         },
         {
           name: 'kbcut',
           desc: '使用 L 站大佬 GGgrok 的公益模型编写。',
-          url: 'https://github.com/' + USER + '/kbcut',
+          url: 'https://github.com/cglyvip/kbcut',
+          kind: 'public',
+          tag: '公开',
           meta: ['TypeScript', '2026-10-10', '★ 1']
         },
         {
+          name: 'xingmu-ai',
+          desc: '星幕 AI 影视搜索与发现应用。',
+          url: 'https://github.com/cglyvip/xingmu-ai',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-10-01']
+        },
+        {
+          name: 'boplayer',
+          desc: '私人项目，暂未公开介绍。',
+          url: 'https://github.com/cglyvip/boplayer',
+          kind: 'private',
+          tag: '私有',
+          meta: ['JavaScript', '2026-09-23']
+        },
+        {
           name: 'MMplay',
-          desc: '',
-          url: 'https://github.com/' + USER + '/MMplay',
+          desc: '私人项目，暂未公开介绍。',
+          url: 'https://github.com/cglyvip/MMplay',
+          kind: 'public',
+          tag: '公开',
           meta: ['2026-03-22']
-        }
-      ].concat(SHOW_PRIVATE ? PRIVATE_PROJECTS : [])
-    },
-    {
-      id: 'sites',
-      name: '常用站点',
-      items: [
-        {
-          name: 'linux.do',
-          desc: 'Discourse 中文社区。导航里的脚本主要就是为它写的。',
-          url: 'https://linux.do/',
-          meta: ['linux.do']
-        },
-        {
-          name: '升级要求（connect）',
-          desc: '信任等级各项指标的官方口径页面，需要登录后查看。',
-          url: 'https://connect.linux.do/',
-          meta: ['linux.do']
-        },
-        {
-          name: 'GitHub 仓库列表',
-          desc: 'cglyvip 的全部仓库。',
-          url: 'https://github.com/' + USER + '?tab=repositories',
-          meta: ['github.com']
         }
       ]
     }
@@ -268,10 +326,7 @@
 
   function visibleItems(cat) {
     return cat.items.filter(function (it) {
-      if (!matches(it, state.q)) return false;
-      if (state.q) return true;
-      // 无搜索词时私有条目按标记过滤（例如后续可加更多条件）
-      return !(it.kind === 'private' && !SHOW_PRIVATE);
+      return matches(it, state.q);
     });
   }
 
@@ -313,6 +368,7 @@
           h('span', { class: 'group-rule' }),
           h('span', { class: 'group-count', text: items.length + ' 项' })
         ),
+        cat.desc ? h('p', { class: 'group-desc', text: cat.desc }) : null,
         grid
       ));
     });

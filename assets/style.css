@@ -267,7 +267,7 @@ main {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 .group-no {
   font: 600 12px/1 var(--mono);
@@ -286,6 +286,11 @@ main {
   background: linear-gradient(90deg, var(--line-2), transparent);
 }
 .group-count { font: 500 12px/1 var(--mono); color: var(--fg-mute); }
+.group-desc {
+  margin: 0 0 18px;
+  color: var(--fg-mute);
+  font-size: 13px;
+}
 
 /* 卡片网格 --------------------------------------------------------------- */
 .grid {
@@ -361,7 +366,7 @@ main {
   white-space: nowrap;
 }
 .tag.private { border-color: rgba(99, 102, 241, .38); color: var(--accent); }
-.tag.script  { border-color: rgba(139, 92, 246, .38); color: var(--accent-2); }
+.tag.public  { border-color: rgba(139, 92, 246, .38); color: var(--accent-2); }
 
 .card-desc {
   margin: 0;
