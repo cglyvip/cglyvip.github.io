@@ -74,7 +74,7 @@
         },
         {
           name: 'cglyvip.github.io',
-          desc: '本站源码：我的数字工作台，公益开源大模型与个人项目导航。',
+          desc: '本站源码：我的数字工作台，个人项目导航。',
           url: 'https://github.com/cglyvip/cglyvip.github.io',
           kind: 'public',
           tag: '公开',
